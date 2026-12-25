@@ -97,7 +97,7 @@ const S={
  ideias:{um:'ideia',novo:'Nova ideia',titulo:'texto',campos:[['texto','Ideia','area'],['origem','De onde veio']]},
  materiais:{um:'material',novo:'Novo material',titulo:'nome',campos:[['nome','Nome'],['tipo','Tipo'],['link','Link','url'],['notas','Para que serve','area']]},
  config:{um:'conjunto de regras',titulo:'nome',campos:[['regras','Regras que o Claude segue ao escrever','area']]}};
-const D=Object.fromEntries(Object.keys(S).map(k=>[k,[]]));let M=null,vivo={},db,sample,falhaDb=false,carregados=new Set();
+const D=Object.fromEntries(Object.keys(S).map(k=>[k,[]]));let B=null,M=null,vivo={},db,sample,falhaDb=false,carregados=new Set();
 const ABAS={hoje:'Hoje',canais:'Canais',musicas:'Músicas',calendario:'Calendário',livros:'Livros',filosofia:'Filosofia',materiais:'Materiais'};
 let aba='hoje',filtro={q:'',st:'',lei:''},mes=null,aberto=null;
 
@@ -136,7 +136,7 @@ hoje(){const p=proximo(),a=analise(),sem=posts().filter(x=>x.data>=iso(new Date(
  <div class="bts"><button class="p" data-abrir="posts/${e(p.id)}">Abrir o post</button>${p.legenda?`<button data-copiar="${e(p.id)}">Copiar legenda</button>`:''}<button data-publicado="${e(p.id)}">Marcar como publicado</button></div>`
  :`<h1>Nenhum post planejado</h1><p>Crie o próximo passo do calendário.</p><div class="bts"><button class="p" data-novo="posts">Novo post</button></div>`}</div>${estrela(+(p?.lei||0))}</div></section>
  <section class="faixa"><div class="kpis"><div><strong>${nf(ult(TS()))}</strong>seguidores no TikTok</div><div><strong>${nf(ult(YS()))}</strong>inscritos no YouTube</div><div><strong>${nf(a.tot)}</strong>visualizações nos ${a.n} vídeos do TikTok em 30 dias</div><div><strong>${D.musicas.length}</strong>músicas no catálogo</div></div></section>
- <section class="faixa veu"><div class="dois"><div><h2>Precisa de você</h2>${L.length?`<ul class="lista">${L.map(([c,t,s])=>{const[k,i]=c.split('/');return linha(k,{id:i},t,s)}).join('')}</ul>`:vazio('Tudo em dia.')}</div>
+ ${boletim()}<section class="faixa veu"><div class="dois"><div><h2>Precisa de você</h2>${L.length?`<ul class="lista">${L.map(([c,t,s])=>{const[k,i]=c.split('/');return linha(k,{id:i},t,s)}).join('')}</ul>`:vazio('Tudo em dia.')}</div>
  <div><h2>Próximos dias</h2><ul class="lista">${posts().filter(x=>x.data>=iso(new Date())).slice(0,5).map(x=>linha('posts',x,x.tema,`${dt(x.data)}, ${x.hora||''}, ${x.formato||''}`)).join('')}</ul></div></div></section>
  <section class="faixa"><div class="dois"><div><h2>Guardar uma ideia</h2><form id="fIdeia" class="tools"><label class="g">O que veio agora<textarea id="ideiaTxt" required></textarea></label><button class="p">Guardar</button></form></div>
  <div><h2>Ideias guardadas</h2>${D.ideias.length?`<ul class="lista">${[...D.ideias].sort((a,b)=>(b.criada||0)-(a.criada||0)).slice(0,8).map(x=>linha('ideias',x,(x.texto||'').slice(0,110),x.origem||'')).join('')}</ul>`:vazio('As ideias que você guardar aparecem aqui.')}</div></div></section>`},
@@ -163,6 +163,7 @@ filosofia(){return `<section class="faixa"><h1>As sete leis</h1><div class="leis
 
 materiais(){return `<section class="faixa"><div class="tools" style="margin:0"><h1 class="g">Materiais</h1><button class="p" data-novo="materiais">Novo material</button></div><div class="leis">${D.materiais.map(m=>`<article><p class="dim" style="margin:0">${e(m.tipo)}</p><h3>${e(m.nome)}</h3><p>${e(m.notas)}</p><div class="bts">${url(m.link)?`<a class="bt" href="${e(m.link)}" target="_blank" rel="noopener">Abrir</a>`:''}<button data-abrir="materiais/${e(m.id)}">Editar</button></div></article>`).join('')}</div></section>`}};
 
+const boletim=()=>B?`<section class="faixa" style="padding-top:0"><h2>Resumo ${B.id===iso(new Date())?'de hoje':'de '+e(dt(B.id,{day:'numeric',month:'long'}))}</h2><p style="margin-top:12px;white-space:pre-line">${e(B.resumo)}</p>${Array.isArray(B.alertas)&&B.alertas.length?`<ul class="lista">${B.alertas.map(a=>`<li style="padding:12px 4px">${e(a)}</li>`).join('')}</ul>`:''}</section>`:'';
 const busca=(st,c)=>`<div class="tools"><label class="g">Buscar<input id="q" type="search" value="${e(filtro.q)}"></label><label>Situação<select id="fst">${st.map(([v,n])=>`<option value="${e(v)}"${v===filtro.st?' selected':''}>${e(n)}</option>`).join('')}</select></label><label>Lei<select id="flei"><option value="">Todas</option>${lei.slice(1).map(([v,n])=>`<option value="${v}"${v===filtro.lei?' selected':''}>${n}</option>`).join('')}</select></label><button class="p" data-novo="${c}">Novo</button></div>`;
 function calor(){const B=BH(),mx=Math.max(...B.flat(),1),n=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
  return `<div class="calor"><span></span>${[...Array(24)].map((_,h)=>`<span class="r h ${h%6?'':'x'}">${h}</span>`).join('')}${B.map((l,i)=>`<span class="r">${n[i]}</span>`+l.map((v,h)=>`<span data-dica="${n[i]}, ${h}h: índice ${nf(v)}" style="background:color-mix(in oklab,var(--ouro) ${Math.round(100*v/mx)}%,var(--veu))"></span>`).join('')).join('')}</div>`}
@@ -262,6 +263,7 @@ async function liga(est0){if(est0?.aba&&!location.hash)location.hash=est0.aba;ro
  let ligado=false;for(const col of Object.keys(S))db.collection(col).onSnapshot(q=>{D[col]=q.docs.map(x=>({...x.data(),id:x.id}));carregados.add(col);clearTimeout(limite);redesenha();
    if(col==='config'&&!ligado&&D.config[0]?.metricool){ligado=true;mcpP.then(m=>m&&metricas(m,D.config[0].metricool))}
    if(est0?.ed&&est0.ed.col===col){const x=est0.ed;est0.ed=null;abre(x.col,x.id,x.ini,x.v)}},x=>{console.error(x);avisa('Parte dos registros não abriu.')});
+ db.collection('boletins').onSnapshot(q=>{B=q.docs.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.id)).map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.id.localeCompare(a.id))[0]||null;redesenha()},()=>{});
  db.doc('metricas/atual').onSnapshot(s=>{M=s.exists?{...s.data()}:null;for(const k of['tkSeg','ytSeg','melhor'])if(typeof M?.[k]==='string')M[k]=JSON.parse(M[k]);redesenha();guardaLeitura()},()=>{})}
 const quente=window.claude?.hot;quente?.snapshot?.(()=>({aba,ed:aberto&&dlg.open&&$('#ed')?{...aberto,v:valores()}:null}));
 quente?.ready?quente.ready(liga):liga(quente?.data??{});

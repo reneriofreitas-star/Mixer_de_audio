@@ -6,4 +6,4 @@ Central de comando do projeto EMRYS: próximo post, canais, músicas (letra e fi
 - **Os dados não ficam neste repositório**, que é público. Letras, calendário e métricas vivem no banco privado do artefato.
 - A Central não publica nada. Publicar continua sendo manual e autorizado, vídeo a vídeo.
 
-Coleções: `posts`, `musicas`, `livros`, `leis`, `ideias`, `materiais`, `config` e o documento `metricas/atual` (última leitura salva).
+Coleções: `posts`, `musicas`, `livros`, `leis`, `ideias`, `materiais`, `config`, `boletins` (um resumo por dia, `AAAA-MM-DD`, escrito pela tarefa diária) e o documento `metricas/atual` (última leitura salva).
