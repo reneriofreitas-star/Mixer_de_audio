@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Central EMRYS</title>
+<meta name="claude:search" content="Central de comando de um projeto de música filosófica. Mostra o próximo post, números dos canais, catálogo de músicas com letra e filosofia, calendário editorial, livros de estudo e as sete leis herméticas; tudo é editável e o Claude ajuda a escrever. Visual escuro com dourado e uma estrela de sete pontas. Também: painel de artista, planejador de conteúdo, CRM de músicas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ead9,#0b0a13);--veu:light-dark(#e8dcc2,#171325);--veu2:light-dark(#dccdaa,#231d38);
+--ink:light-dark(#241b2e,#efe6d3);--dim:light-dark(#5e5267,#b3a7bb);--ouro:light-dark(#7a5d20,#ddb75c);
+--vinho:light-dark(#7a2e3a,#7a2e3a);--alerta:light-dark(#8c2f3d,#eb91a0);--linha:light-dark(#241b2e2e,#c9a24a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.6vw,48px)}h2{font-size:clamp(22px,2.6vw,30px)}h3{font-size:18px;line-height:1.3}
+p{margin:0;max-width:68ch}a{color:var(--ouro)}
+.faixa{padding:clamp(24px,3.5vw,52px) max(16px,calc((100vw - 1200px)/2))}
+.veu{background:var(--veu)}
+[hidden]{display:none!important}
+header.faixa{display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid var(--linha)}
+header b{font:600 22px Cinzel,serif;letter-spacing:.1em;color:var(--ouro)}
+nav{display:flex;overflow-x:auto;gap:2px;flex:1 1 320px;scrollbar-width:none}
+nav a{flex:none;padding:10px 12px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--ouro);border-color:var(--ouro)}
+button,.bt{font:500 17px/1.2 'EB Garamond',serif;min-height:44px;padding:9px 16px;border:1px solid var(--ouro);background:none;color:var(--ink);border-radius:4px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover,.bt:hover{background:var(--veu2)}button.p{background:var(--ouro);color:light-dark(#fff,#0b0a13);font-weight:600}
+button:disabled{opacity:.5;cursor:wait}:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input,textarea,select{font:16px/1.45 'EB Garamond',serif;width:100%;min-height:44px;padding:9px 11px;background:var(--bg);color:var(--ink);border:1px solid var(--linha);border-radius:4px}
+textarea{resize:vertical;min-height:96px}label{display:block;font-size:15px;color:var(--dim)}label>*{margin-top:3px;color:var(--ink)}
+.dim{color:var(--dim)}.peq{font-size:15px}.alerta{color:var(--alerta)}
+.heroi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.heroi svg{width:100%;max-width:470px;display:block;margin:auto}
+.heroi h1{margin:10px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 32px}
+.kpis strong{display:block;font:600 38px/1.1 Cinzel,serif}
+.lista{list-style:none;margin:16px 0 0;padding:0}
+.lista>li{border-top:1px solid var(--linha)}
+.linha{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;padding:12px 4px;align-items:center}
+.linha:hover{background:var(--veu2)}.linha:focus-visible{outline:2px solid var(--ouro)}
+.linha .t{font-weight:500;font-size:19px;overflow-wrap:anywhere}.linha .s{grid-column:1;color:var(--dim);font-size:15px}
+.est{font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.est::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ouro)}
+.est.ok::before{background:var(--ouro)}.est.meio::before{background:linear-gradient(90deg,var(--ouro) 50%,transparent 50%)}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:18px}.tools>*{flex:0 1 200px}.tools .g{flex:1 1 220px}.tools button{flex:none}
+.leis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 36px;margin-top:22px}
+.leis article{border-top:1px solid var(--linha);padding-top:14px;scroll-margin-top:20px}.leis p{margin-top:6px}
+.mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:20px}
+.mes>i{font-style:normal;color:var(--dim);font-size:15px;padding:4px}
+.mes button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:left;min-height:112px;padding:8px;border:0;background:var(--veu);border-radius:3px;font-size:15px;line-height:1.25;overflow:hidden}
+.mes button:hover{background:var(--veu2)}.mes button b{font:600 17px Cinzel,serif;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.mes button.hoje{outline:2px solid var(--ouro)}.mes .est{gap:0}
+svg text{font-family:'EB Garamond',serif;fill:var(--dim);font-size:15px}
+.calor{display:grid;grid-template-columns:44px repeat(24,minmax(0,1fr));gap:2px;font-size:13px;margin-top:14px}
+.calor span{height:26px;border-radius:2px;display:grid;place-items:center}.calor .r{color:var(--dim)}
+dialog{width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:22px;border:1px solid var(--ouro);border-radius:6px;background:var(--veu);color:var(--ink)}
+dialog::backdrop{background:#000a}dialog form{display:grid;gap:13px;margin-top:16px}
+.cx{display:flex;flex-wrap:wrap;gap:4px 18px}.cx label{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:17px}.cx input{width:20px;min-height:20px;margin:0;accent-color:var(--ouro)}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px}
+#resp{white-space:pre-wrap;margin-top:14px;overflow-wrap:anywhere}
+#aviso{position:fixed;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;max-width:92vw}
+#aviso:empty{display:none}
+#dica{position:fixed;pointer-events:none;z-index:8;background:var(--veu2);color:var(--ink);padding:8px 11px;border-radius:4px;font-size:15px;max-width:270px;line-height:1.3}
+@media(max-width:760px){.heroi svg text{font-size:22px!important}.heroi,.dois{grid-template-columns:minmax(0,1fr)}.heroi svg{max-width:340px}
+.mes{grid-template-columns:1fr}.mes>i,.mes>u{display:none}.mes button{min-height:0}.linha{grid-template-columns:1fr}.linha .est{margin-top:2px}
+.calor{grid-template-columns:34px repeat(24,minmax(0,1fr));gap:1px}.calor .h:not(.x){font-size:0}}
+</style></head><body>
+<header class="faixa"><b>EMRYS</b><nav id="nav" aria-label="Seções"></nav><button id="instalar" hidden>Instalar no computador</button></header>
+<main id="app"><section class="faixa"><h1>Abrindo a Central</h1><p class="dim">Buscando seus registros.</p></section></main>
+<dialog id="dlg"></dialog><div id="aviso" role="status"></div><div id="dica" hidden></div>
+<script type="module">
+/* Os dados ficam no banco privado do artefato (db). Este arquivo contém apenas o programa. */
+const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dlg');
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=v=>/^https:\/\//.test(v||'')?v:'';
+const pad=n=>String(n).padStart(2,'0'), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dia=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const dt=(s,o={weekday:'short',day:'numeric',month:'short'})=>s?dia(s).toLocaleDateString('pt-BR',o).replace(/\./g,''):'';
+const nf=n=>n==null?'sem dado':Number(n).toLocaleString('pt-BR');
+const curto=t=>{t=(t||'').split(/ \| | #|\. (?=[A-Z])/)[0].replace(/[^\p{L}\p{N}\p{P}\s]/gu,'').trim();return t.length>95?t.slice(0,95).replace(/\s\S*$/,'')+'…':t};
+const mediana=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):0};
+let tAviso;const avisa=t=>{$('#aviso').textContent=t;clearTimeout(tAviso);tAviso=setTimeout(()=>$('#aviso').textContent='',4500)};
+const copiar=t=>navigator.clipboard.writeText(t).then(()=>avisa('Copiado.'),()=>avisa('O navegador bloqueou a cópia. Selecione o texto e copie.'));
+
+const LEIS=['','Mentalismo','Correspondência','Vibração','Polaridade','Ritmo','Causa e Efeito','Gênero'];
+const lei=[['0','Nenhuma'],...LEIS.slice(1).map((n,i)=>[String(i+1),`${i+1}. ${n}`])];
+const ETAPAS=['Áudio aprovado','Vídeo conferido','Capa','Título','Descrição','Hashtags','Idioma certo','Configurações'];
+const S={
+ posts:{um:'post',novo:'Novo post',titulo:'tema',campos:[['data','Data','date'],['hora','Hora','time'],['formato','Formato'],['tema','Tema'],['lei','Lei','sel',lei],['status','Situação','sel',['A fazer','Pronto','Agendado','Publicado']],
+  ['gancho','Gancho na tela (0 a 2 segundos)'],['roteiro','Roteiro','area'],['tituloShorts','Título do Shorts'],['legenda','Legenda','area'],['link','Link publicado','url'],['notas','Observações','area']]},
+ musicas:{um:'música',novo:'Nova música',titulo:'titulo',campos:[['titulo','Título'],['album','Álbum ou série'],['idioma','Idioma'],['lei','Lei','sel',lei],['status','Situação','sel',['Ideia','Em produção','Pronta','Publicada']],['publicado','Publicada em','date'],['youtube','Link do YouTube','url'],
+  ['etapas','Checklist antes de publicar','checks',ETAPAS],['letra','Letra','area'],['filosofia','Filosofia por trás','area'],['notas','Observações','area']]},
+ livros:{um:'livro',novo:'Novo livro',titulo:'obra',campos:[['autor','Autor'],['obra','Obra'],['ordem','Ordem de estudo','number'],['status','Situação','sel',['Na fila','Lendo','Lido']],['ponto','Onde parei (capítulo ou página)'],['papel','O que ele dá ao EMRYS','area'],['primeiro','Ler primeiro'],['temas','Temas para letras e vídeos','area'],['link','Link de leitura','url'],['video','Vídeo de estudo','url'],['notas','Minhas anotações','area']]},
+ leis:{um:'lei',novo:'',titulo:'nome',campos:[['nome','Nome'],['frase','Frase'],['pratica','Prática','area'],['pergunta','Pergunta'],['notas','Minha compreensão','area']]},
+ ideias:{um:'ideia',novo:'Nova ideia',titulo:'texto',campos:[['texto','Ideia','area'],['origem','De onde veio']]},
+ materiais:{um:'material',novo:'Novo material',titulo:'nome',campos:[['nome','Nome'],['tipo','Tipo'],['link','Link','url'],['notas','Para que serve','area']]},
+ config:{um:'conjunto de regras',titulo:'nome',campos:[['regras','Regras que o Claude segue ao escrever','area']]}};
+const D=Object.fromEntries(Object.keys(S).map(k=>[k,[]]));let M=null,vivo={},db,sample,falhaDb=false,carregados=new Set();
+const ABAS={hoje:'Hoje',canais:'Canais',musicas:'Músicas',calendario:'Calendário',livros:'Livros',filosofia:'Filosofia',materiais:'Materiais'};
+let aba='hoje',filtro={q:'',st:'',lei:''},mes=null,aberto=null;
+
+/* ---------- peças ---------- */
+const est=s=>`<span class="est ${/Publicad|Lido/.test(s)?'ok':/Pront|Agend|produ|Lendo/.test(s)?'meio':''}">${e(s||'A fazer')}</span>`;
+const linha=(c,x,t,s)=>`<li><button class="linha" data-abrir="${c}/${e(x.id)}"><span class="t">${e(t)}</span>${x.status?est(x.status):'<span></span>'}<span class="s">${e(s)}</span></button></li>`;
+const vazio=t=>`<p class="dim" style="margin-top:16px">${t}</p>`;
+const posts=()=>[...D.posts].sort((a,b)=>(a.data||'').localeCompare(b.data||'')||(a.hora||'').localeCompare(b.hora||''));
+const proximo=()=>posts().find(p=>p.data>=iso(new Date())&&p.status!=='Publicado');
+
+function estrela(at){const c=250,p=(i,r)=>{const a=(i*360/7-90)*Math.PI/180;return[c+r*Math.cos(a),c+r*Math.sin(a)]};
+ const v=[...Array(7)].map((_,i)=>p(i,168)),ord=[0,3,6,2,5,1,4];
+ return `<svg viewBox="-34 0 568 480" role="group" aria-label="As sete leis"><circle cx="250" cy="250" r="168" fill="none" stroke="var(--linha)" stroke-width="2"/><circle cx="250" cy="250" r="74" fill="var(--vinho)"/>
+ <polygon points="${ord.map(i=>v[i].map(n=>n.toFixed(1)).join()).join(' ')}" fill="none" stroke="var(--ouro)" stroke-width="2.5"/>
+ <path d="M250 205c22 26 30 40 30 56a30 30 0 0 1-60 0c0-16 8-30 30-56z" fill="var(--ouro)"/><path d="M250 205c22 26 30 40 30 56a30 30 0 0 1-30 30z" fill="#efe6d3"/>
+ ${v.map(([x,y],i)=>{const[l,m]=p(i,212),on=i+1===at,an=Math.abs(l-c)<30?'middle':l>c?'end':'start',lx=an==='middle'?l:l>c?530:-30;
+ return `<a href="#filosofia" data-lei="${i+1}" aria-label="Lei ${i+1}, ${LEIS[i+1]}"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?17:9}" fill="${on?'var(--ouro)':'var(--bg)'}" stroke="var(--ouro)" stroke-width="2.5"/><text x="${lx}" y="${i===0?m+12:m+(m>c?20:0)}" text-anchor="${an}" style="font-size:${on?22:19}px;${on?'fill:var(--ink);font-weight:600':''}">${LEIS[i+1]}</text></a>`}).join('')}</svg>`}
+
+/* ---------- métricas ---------- */
+const TK=()=>vivo.tk||M?.tk||[], TS=()=>vivo.tkSeg||M?.tkSeg||[], YS=()=>vivo.ytSeg||M?.ytSeg||[], BH=()=>vivo.melhor||M?.melhor||[];
+const ult=a=>a.length?a[a.length-1][1]:null, ganho=a=>a.length>1?a[a.length-1][1]-a[0][1]:null;
+const quando=s=>new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10),+s.slice(10,12)));
+const picos=()=>{const s=Array(24).fill(0);BH().forEach(l=>l.forEach((v,h)=>s[h]+=v||0));return s.map((v,h)=>[v,h]).sort((a,b)=>b[0]-a[0])};
+function analise(){const t=TK(),v=t.map(x=>x.v||0),tot=v.reduce((a,b)=>a+b,0),top=[...t].sort((a,b)=>b.v-a.v).slice(0,3),med=mediana(v);
+ const porDia={};t.forEach(x=>{const k=iso(quando(x.d));porDia[k]=(porDia[k]||0)+1});const [dm,nm]=Object.entries(porDia).sort((a,b)=>b[1]-a[1])[0]||['',0];
+ return{n:t.length,tot,med,top,parte:tot?Math.round(100*top.reduce((a,x)=>a+x.v,0)/tot):0,dm,nm,curtos:t.filter(x=>x.s>0&&x.s<=33)}}
+
+/* ---------- telas ---------- */
+const T={
+hoje(){const p=proximo(),a=analise(),sem=posts().filter(x=>x.data>=iso(new Date())&&x.status!=='Publicado'&&!x.legenda),sl=D.musicas.filter(m=>!m.letra),av=posts().filter(x=>x.status!=='Publicado'&&x.notas),pk=picos();
+ const L=[];
+ if(av.length)L.push(['posts/'+av[0].id,`${av.length} ${av.length>1?'posts têm':'post tem'} observação para você decidir`,`Primeiro: ${dt(av[0].data)}, ${av[0].tema}`]);
+ if(sem.length)L.push(['posts/'+sem[0].id,`${sem.length} ${sem.length>1?'posts ainda sem legenda':'post ainda sem legenda'}`,`Próximo: ${dt(sem[0].data)}, ${sem[0].tema}`]);
+ if(sl.length)L.push(['musicas/'+sl[0].id,`${sl.length} músicas sem a letra guardada`,'Sem a letra, o Claude não consegue tirar ganchos nem explicar a filosofia']);
+ return `<section class="faixa veu"><div class="heroi"><div>${p?`<p class="dim">Próximo post: ${e(dt(p.data,{weekday:'long',day:'numeric',month:'long'}))}, ${e(p.hora||'sem hora')}</p><h1>${e(p.gancho||p.tema)}</h1><p>${e(p.formato)}${p.gancho?': '+e(p.tema):''}</p><div style="margin-top:10px">${est(p.status)}</div>
+ <div class="bts"><button class="p" data-abrir="posts/${e(p.id)}">Abrir o post</button>${p.legenda?`<button data-copiar="${e(p.id)}">Copiar legenda</button>`:''}<button data-publicado="${e(p.id)}">Marcar como publicado</button></div>`
+ :`<h1>Nenhum post planejado</h1><p>Crie o próximo passo do calendário.</p><div class="bts"><button class="p" data-novo="posts">Novo post</button></div>`}</div>${estrela(+(p?.lei||0))}</div></section>
+ <section class="faixa"><div class="kpis"><div><strong>${nf(ult(TS()))}</strong>seguidores no TikTok</div><div><strong>${nf(ult(YS()))}</strong>inscritos no YouTube</div><div><strong>${nf(a.tot)}</strong>visualizações nos ${a.n} vídeos do TikTok em 30 dias</div><div><strong>${D.musicas.length}</strong>músicas no catálogo</div></div></section>
+ <section class="faixa veu"><div class="dois"><div><h2>Precisa de você</h2>${L.length?`<ul class="lista">${L.map(([c,t,s])=>{const[k,i]=c.split('/');return linha(k,{id:i},t,s)}).join('')}</ul>`:vazio('Tudo em dia.')}</div>
+ <div><h2>Próximos dias</h2><ul class="lista">${posts().filter(x=>x.data>=iso(new Date())).slice(0,5).map(x=>linha('posts',x,x.tema,`${dt(x.data)}, ${x.hora||''}, ${x.formato||''}`)).join('')}</ul></div></div></section>
+ <section class="faixa"><div class="dois"><div><h2>Guardar uma ideia</h2><form id="fIdeia" class="tools"><label class="g">O que veio agora<textarea id="ideiaTxt" required></textarea></label><button class="p">Guardar</button></form></div>
+ <div><h2>Ideias guardadas</h2>${D.ideias.length?`<ul class="lista">${[...D.ideias].sort((a,b)=>(b.criada||0)-(a.criada||0)).slice(0,8).map(x=>linha('ideias',x,(x.texto||'').slice(0,110),x.origem||'')).join('')}</ul>`:vazio('As ideias que você guardar aparecem aqui.')}</div></div></section>`},
+
+canais(){const a=analise(),pk=picos(),g=ganho(TS()),gy=ganho(YS());if(!a.n)return `<section class="faixa"><h1>Sem números ainda</h1><p>Permita o acesso ao Metricool quando o Claude pedir.</p></section>`;
+ return `<section class="faixa veu"><h1>${a.top.length} vídeos fizeram ${a.parte}% das visualizações</h1><p style="margin-top:10px">São ${a.n} vídeos no TikTok em 30 dias. O vídeo típico fica em ${nf(a.med)} visualizações. Cada ponto é um vídeo.</p><svg id="graf" style="width:100%;height:330px;margin-top:18px" role="img" aria-label="Visualizações por vídeo do TikTok ao longo do tempo"></svg><p class="peq dim" id="fresco"></p></section>
+ <section class="faixa"><div class="kpis"><div><strong>${nf(ult(TS()))}</strong>seguidores no TikTok${g!=null?` (${g>=0?'+':''}${g} no período)`:''}</div><div><strong>${nf(ult(YS()))}</strong>inscritos no YouTube${gy!=null?` (${gy>=0?'+':''}${gy} no período)`:''}</div><div><strong>${nf(a.med)}</strong>visualizações no vídeo típico</div><div><strong>${a.nm}</strong>posts no dia mais cheio (${e(dt(a.dm,{day:'numeric',month:'short'}))})</div></div></section>
+ <section class="faixa veu"><div class="dois"><div><h2>Os vídeos campeões</h2><ul class="lista">${a.top.map(x=>`<li style="padding:12px 4px"><a href="${e(url(x.u))}" target="_blank" rel="noopener">${e(curto(x.t))}</a><br><span class="dim peq">${nf(x.v)} visualizações, ${x.s} segundos, ${(100*x.l/x.v).toLocaleString('pt-BR',{maximumFractionDigits:1})}% de curtidas</span></li>`).join('')}</ul></div>
+ <div><h2>Leitura do algoritmo</h2><p style="margin-top:14px">Os ${a.top.length} maiores têm até ${Math.max(...a.top.map(x=>x.s))} segundos. Dos vídeos entre 45 e 75 segundos, o melhor chegou a ${nf(Math.max(0,...TK().filter(x=>x.s>=45&&x.s<=75).map(x=>x.v)))}.</p><p style="margin-top:10px">Muita curtida por visualização sugere que a mensagem pegou. Muita visualização com menos de 1% de curtidas pede cautela antes de copiar o formato.</p><div class="bts"><button class="p" data-ia="canais">Pedir a leitura do Claude</button></div></div></div></section>
+ ${pk[0]?.[0]?`<section class="faixa"><h2>Melhores horas: ${pk.slice(0,3).map(x=>x[1]).sort((a,b)=>a-b).map(h=>h+'h').join(', ')}</h2><p class="dim">Estimativa do Metricool para o TikTok. Quanto mais forte o dourado, melhor a hora.</p>${calor()}</section>`:''}
+ <section class="faixa veu"><h2>YouTube: vídeos completos</h2><p class="dim">${M?.ytEm?`Contagem de ${e(dt(M.ytEm,{day:'numeric',month:'long'}))}. Esta lista não se atualiza sozinha; peça ao Claude para renovar.`:''}</p><ul class="lista">${(M?.ytVideos||[]).slice().sort((a,b)=>b.v-a.v).slice(0,12).map(x=>`<li style="padding:10px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${e(x.t)}</a><span>${nf(x.v)}</span></li>`).join('')}</ul></section>`},
+
+musicas(){const F=D.musicas.filter(m=>(!filtro.q||JSON.stringify([m.titulo,m.album,m.letra,m.filosofia,m.idioma]).toLowerCase().includes(filtro.q.toLowerCase()))&&(!filtro.st||(filtro.st==='sem'?!m.letra:m.status===filtro.st))&&(!filtro.lei||String(m.lei)===filtro.lei)).sort((a,b)=>(b.publicado||'9').localeCompare(a.publicado||'9'));
+ return `<section class="faixa"><h1>Músicas</h1>${busca([['','Todas'],...S.musicas.campos[4][3].map(x=>[x,x]),['sem','Sem letra guardada']],'musicas')}<ul class="lista">${F.map(m=>linha('musicas',m,m.titulo,[m.album,m.idioma,+m.lei?'Lei '+LEIS[+m.lei]:'',m.publicado?dt(m.publicado,{day:'numeric',month:'short',year:'numeric'}):'',m.letra?'letra guardada':'falta a letra'].filter(Boolean).join(', '))).join('')}</ul>${F.length?'':vazio('Nenhuma música com esse filtro.')}</section>`},
+
+calendario(){const h=iso(new Date());mes??=(proximo()?.data||h).slice(0,7);const[a,m]=mes.split('-').map(Number),n=new Date(a,m,0).getDate(),ini=new Date(a,m-1,1).getDay(),P=posts().filter(p=>(p.data||'').startsWith(mes));
+ return `<section class="faixa"><div class="tools" style="margin:0;align-items:center"><h1 class="g">${(t=>t[0].toUpperCase()+t.slice(1))(new Date(a,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))}</h1><button data-mes="-1" aria-label="Mês anterior">Anterior</button><button data-mes="1" aria-label="Próximo mês">Próximo</button><button class="p" data-novo="posts">Novo post</button></div>
+ <div class="mes">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<i>${d}</i>`).join('')}${'<u></u>'.repeat(ini)}${[...Array(n)].map((_,i)=>{const d=`${mes}-${pad(i+1)}`,q=P.filter(p=>p.data===d);return q.length?q.map((p,j)=>`<button data-abrir="posts/${e(p.id)}" class="${d===h?'hoje':''}" style="grid-column-start:${j?'auto':(ini+i)%7+1}" title="${e(p.status)}"><b>${i+1}<span class="est ${/Publ/.test(p.status)?'ok':/Pron|Agen/.test(p.status)?'meio':''}"></span></b><span class="dim">${e(p.formato)}</span><span>${e(p.tema)}</span></button>`).join(''):`<button data-novo="posts" data-dia="${d}" class="${d===h?'hoje':''}" aria-label="Criar post em ${e(dt(d))}"><b>${i+1}</b></button>`}).join('')}</div><p class="peq dim" style="margin-top:14px">Círculo vazio: a fazer. Metade: pronto ou agendado. Cheio: publicado.</p></section>`},
+
+livros(){return `<section class="faixa"><div class="tools" style="margin:0"><h1 class="g">Livros e estudo</h1><button class="p" data-novo="livros">Novo livro</button></div><div class="leis">${[...D.livros].sort((a,b)=>(a.ordem||99)-(b.ordem||99)).map(l=>`<article><p class="dim" style="margin:0">${e(l.autor)}</p><h2>${e(l.obra)}</h2><div style="margin-top:8px">${est(l.status)}</div><p>${e(l.papel)}</p>${l.primeiro?`<p><b>Ler primeiro:</b> ${e(l.primeiro)}</p>`:''}${l.ponto?`<p><b>Parei em:</b> ${e(l.ponto)}</p>`:''}${l.temas?`<p class="dim">${e(l.temas)}</p>`:''}<div class="bts"><button data-abrir="livros/${e(l.id)}">Anotar</button>${url(l.link)?`<a class="bt" href="${e(l.link)}" target="_blank" rel="noopener">Ler</a>`:''}${url(l.video)?`<a class="bt" href="${e(l.video)}" target="_blank" rel="noopener">Assistir</a>`:''}<button data-ia="livros/${e(l.id)}">Virar conteúdo</button></div></article>`).join('')}</div></section>`},
+
+filosofia(){return `<section class="faixa"><h1>As sete leis</h1><div class="leis">${[...D.leis].sort((a,b)=>a.id-b.id).map(l=>{const ms=D.musicas.filter(m=>+m.lei===+l.id);return `<article id="lei${e(l.id)}"><h2>${e(l.id)}. ${e(l.nome)}</h2><p style="font-style:italic;font-size:20px">${e(l.frase)}</p>${l.pratica?`<p><b>Prática:</b> ${e(l.pratica)}</p>`:''}${l.pergunta?`<p><b>Pergunta:</b> ${e(l.pergunta)}</p>`:''}${l.notas?`<p>${e(l.notas)}</p>`:''}<p class="dim">${ms.length?ms.length+(ms.length>1?' músicas: ':' música: ')+e(ms.slice(0,4).map(m=>m.titulo.split('|')[0].trim()).join('; ')):'Nenhuma música ligada a esta lei ainda.'}</p><div class="bts"><button data-abrir="leis/${e(l.id)}">Escrever minha compreensão</button></div></article>`}).join('')}</div></section>
+ ${D.config[0]?`<section class="faixa veu"><h2>Regras da casa</h2><p style="white-space:pre-line;margin-top:12px">${e(D.config[0].regras)}</p><div class="bts"><button data-abrir="config/${e(D.config[0].id)}">Editar regras</button></div></section>`:''}`},
+
+materiais(){return `<section class="faixa"><div class="tools" style="margin:0"><h1 class="g">Materiais</h1><button class="p" data-novo="materiais">Novo material</button></div><div class="leis">${D.materiais.map(m=>`<article><p class="dim" style="margin:0">${e(m.tipo)}</p><h3>${e(m.nome)}</h3><p>${e(m.notas)}</p><div class="bts">${url(m.link)?`<a class="bt" href="${e(m.link)}" target="_blank" rel="noopener">Abrir</a>`:''}<button data-abrir="materiais/${e(m.id)}">Editar</button></div></article>`).join('')}</div></section>`}};
+
+const busca=(st,c)=>`<div class="tools"><label class="g">Buscar<input id="q" type="search" value="${e(filtro.q)}"></label><label>Situação<select id="fst">${st.map(([v,n])=>`<option value="${e(v)}"${v===filtro.st?' selected':''}>${e(n)}</option>`).join('')}</select></label><label>Lei<select id="flei"><option value="">Todas</option>${lei.slice(1).map(([v,n])=>`<option value="${v}"${v===filtro.lei?' selected':''}>${n}</option>`).join('')}</select></label><button class="p" data-novo="${c}">Novo</button></div>`;
+function calor(){const B=BH(),mx=Math.max(...B.flat(),1),n=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+ return `<div class="calor"><span></span>${[...Array(24)].map((_,h)=>`<span class="r h ${h%6?'':'x'}">${h}</span>`).join('')}${B.map((l,i)=>`<span class="r">${n[i]}</span>`+l.map((v,h)=>`<span data-dica="${n[i]}, ${h}h: índice ${nf(v)}" style="background:color-mix(in oklab,var(--ouro) ${Math.round(100*v/mx)}%,var(--veu))"></span>`).join('')).join('')}</div>`}
+function grafico(){const s=$('#graf');if(!s)return;const W=s.clientWidth,H=330,l=52,r=20,t=30,b=34,X=TK().filter(x=>x.v>0).map(x=>({...x,q:+quando(x.d)}));if(!X.length||!W)return;
+ const x0=Math.min(...X.map(x=>x.q)),x1=Math.max(...X.map(x=>x.q)),px=q=>l+(W-l-r)*(q-x0)/(x1-x0||1),lo=Math.log10(40),hi=Math.log10(Math.max(20000,...X.map(x=>x.v))),py=v=>H-b-(H-t-b)*(Math.log10(Math.max(v,40))-lo)/(hi-lo);
+ const med=analise().med,top=new Set(analise().top);
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ s.innerHTML=[100,1000,10000].map(v=>`<line x1="${l}" x2="${W-r}" y1="${py(v)}" y2="${py(v)}" stroke="var(--linha)"/><text x="${l-8}" y="${py(v)+5}" text-anchor="end">${nf(v)}</text>`).join('')
+ +[0,.5,1].map(f=>`<text x="${l+(W-l-r)*f}" y="${H-8}" text-anchor="${f===0?'start':f===1?'end':'middle'}">${new Date(x0+(x1-x0)*f).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.','')}</text>`).join('')
+ +X.map(x=>`<circle cx="${px(x.q)}" cy="${py(x.v)}" r="${top.has(x)||analise().top.some(k=>k.u===x.u)?9:5}" fill="var(--ouro)" ${analise().top.some(k=>k.u===x.u)?'':'fill-opacity=".55"'} stroke="var(--veu)" stroke-width="2" data-dica="${e(curto(x.t))}: ${nf(x.v)} visualizações, ${x.s}s"/>`).join('')
+ +analise().top.map(k=>{const q=+quando(k.d),fim=px(q)>W*.6;return `<text x="${px(q)+(fim?-15:15)}" y="${py(k.v)+5}" text-anchor="${fim?'end':'start'}" style="fill:var(--ink);font-size:16px">${nf(k.v)}</text>`}).join('');
+ $('#fresco').textContent=vivo.tk?`Ao vivo pelo Metricool, lido às ${vivo.hora}. Escala multiplicada por 10 a cada linha.`:M?.em?`Última leitura salva: ${dt(M.em,{day:'numeric',month:'long'})}. ${vivo.erro||''} Escala multiplicada por 10 a cada linha.`:''}
+const ro=new ResizeObserver(()=>grafico());
+
+function desenha(){if(falhaDb)return;$('#nav').innerHTML=Object.entries(ABAS).map(([k,n])=>`<a href="#${k}"${k===aba?' aria-current="page"':''}>${n}</a>`).join('');
+ const f=document.activeElement?.id,pos=document.activeElement?.selectionStart,rasc=$('#ideiaTxt')?.value;app.innerHTML=T[aba]();
+ if(rasc&&$('#ideiaTxt'))$('#ideiaTxt').value=rasc;if(f&&app.querySelector('#'+f)){const n=$('#'+f);n.focus();try{n.setSelectionRange(pos,pos)}catch{}}
+ ro.disconnect();if($('#graf')){ro.observe($('#graf'));grafico()}}
+let fila;const redesenha=()=>{clearTimeout(fila);fila=setTimeout(desenha,40)};
+
+/* ---------- editor ---------- */
+const campo=([k,n,t,op],v)=>t==='sel'?`<label>${n}<select name="${k}" id="c-${k}">${op.map(o=>Array.isArray(o)?o:[o,o]).map(([a,b])=>`<option value="${e(a)}"${String(v??'')===a?' selected':''}>${e(b)}</option>`).join('')}</select></label>`
+ :t==='area'?`<label>${n}<textarea name="${k}" id="c-${k}" rows="${k==='letra'||k==='legenda'?9:4}">${e(v)}</textarea></label>`
+ :t==='checks'?`<fieldset style="border:0;padding:0;margin:0"><legend class="dim peq">${n}</legend><div class="cx">${op.map((o,i)=>`<label><input type="checkbox" name="${k}" value="${i}" id="c-${k}${i}"${v?.[i]?' checked':''}>${o}</label>`).join('')}</div></fieldset>`
+ :`<label>${n}<input name="${k}" id="c-${k}" type="${t||'text'}" value="${e(v)}"></label>`;
+const IA={posts:'Escrever com o Claude',musicas:'Explicar a filosofia com o Claude'};
+function abre(col,id,ini,rasc){const x=id?D[col].find(y=>y.id===id):{...ini};if(!x)return avisa('Esse registro não existe mais.');aberto={col,id,ini};
+ const c=S[col].campos,v={...x,...rasc},curto=c.filter(f=>['date','time','sel','number'].includes(f[2])),lon=c.filter(f=>!curto.includes(f));
+ dlg.innerHTML=`<h2>${id?e((x[S[col].titulo]||S[col].um).slice(0,120)):e(S[col].novo)}</h2><form id="ed">${lon.slice(0,1).map(f=>campo(f,v[f[0]])).join('')}${curto.length?`<div class="par">${curto.map(f=>campo(f,v[f[0]])).join('')}</div>`:''}${lon.slice(1).map(f=>campo(f,v[f[0]])).join('')}
+ <div class="bts"><button class="p" type="submit">Salvar</button>${IA[col]&&sample?`<button type="button" data-ia-ed="${col}">${IA[col]}</button>`:''}${col==='posts'?'<button type="button" data-copia-ed>Copiar legenda</button>':''}<button type="button" data-fecha>Fechar</button>${id&&!['leis','config'].includes(col)?'<button type="button" data-apaga class="alerta">Apagar</button>':''}</div><p id="iaMsg" class="dim" role="status"></p></form>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+const valores=()=>{const o={};for(const[k,,t,op]of S[aberto.col].campos)o[k]=t==='checks'?op.map((_,i)=>$(`#c-${k}${i}`).checked):$(`#c-${k}`).value.trim();if('ordem'in o)o.ordem=+o.ordem||99;return o};
+async function salva(col,id,o,msg='Salvo.'){if(!db){avisa('Sem conexão com seus registros. Nada foi salvo.');return false}
+ try{const r=db.doc(`${col}/${id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)}`);id?await r.update(o):await r.set({...o,criada:Date.now()});avisa(msg);return true}catch(x){avisa('Não foi possível salvar. Tente de novo.');console.error(x);return false}}
+
+/* ---------- Claude ---------- */
+const regras=()=>`Você escreve para o EMRYS, projeto de música eletrônica filosófica hermética em português do Brasil. Regras da casa:\n${D.config[0]?.regras||''}\nNunca invente citação, página, número ou fonte. Se não tiver certeza de que uma frase é do autor, parafraseie e diga que é paráfrase. Sem promessas de cura, dinheiro ou resultado.`;
+const dados=()=>{const a=analise();return `TikTok, 30 dias: ${a.n} vídeos, mediana ${a.med} visualizações. Maiores: ${a.top.map(x=>`"${x.t.slice(0,140)}" (${x.v} visualizações, ${x.l} curtidas, ${x.s}s)`).join('; ')}. Melhores horas segundo o Metricool: ${picos().slice(0,4).map(x=>x[1]+'h').join(', ')}.`};
+const erroIA=x=>x?.code==='rate_limited'?'O Claude está no limite agora. Tente em alguns minutos.':x?.code==='not_granted'?'O uso do Claude nesta página não foi permitido.':'O Claude não respondeu. Tente de novo.';
+async function iaEditor(b){const v=valores(),m=$('#iaMsg'),onde=aberto;b.disabled=true;m.textContent='O Claude está escrevendo. Leva alguns segundos.';
+ try{if(onde.col==='posts'){const mu=D.musicas.filter(x=>+x.lei&&+x.lei===+v.lei&&x.letra).slice(0,2).map(x=>`${x.titulo}:\n${x.letra}`).join('\n\n');
+   const r=await sample.json(`${regras()}\n\n${dados()}\n\nEscreva este post. Data ${v.data}, formato ${v.formato}, tema ${v.tema}, lei ${LEIS[+v.lei]||'nenhuma'}. Já existe: ${JSON.stringify({gancho:v.gancho,roteiro:v.roteiro,legenda:v.legenda})}.\n${mu?'Letras da mesma lei:\n'+mu:''}\nResponda só JSON com as chaves gancho (até 12 palavras), roteiro (para 22 a 30 segundos), tituloShorts (até 100 caracteres, português | inglês), legenda (português e inglês, terminando em pergunta, com hashtags).`);
+   if(aberto!==onde||!dlg.open)return avisa('O texto chegou depois que você fechou o post. Peça de novo.');for(const k of['gancho','roteiro','tituloShorts','legenda'])if(typeof r?.[k]==='string')$('#c-'+k).value=r[k];m.textContent='Rascunho pronto. Revise e toque em Salvar.'}
+  else{if(!v.letra&&!v.notas){m.textContent='Cole a letra primeiro. Sem ela, a explicação seria invenção.';return}
+   const r=await sample(`${regras()}\n\nExplique em até 180 palavras a filosofia desta música: a ideia central, a lei hermética que ela trabalha, o verso que melhor serve de gancho para um vídeo curto e a pergunta que ela deixa. Texto corrido, sem markdown.\nTítulo: ${v.titulo}\nLetra:\n${v.letra}\nObservações: ${v.notas}`);
+   if(aberto!==onde||!dlg.open)return avisa('A resposta chegou depois que você fechou a música.');$('#c-filosofia').value=r.text;m.textContent='Rascunho pronto. Revise e toque em Salvar.'}}
+ catch(x){m.textContent=erroIA(x)}finally{b.disabled=false}}
+async function iaTexto(q){if(!sample)return avisa('O Claude não está disponível nesta tela.');const l=q.startsWith('livros/')&&D.livros.find(x=>x.id===q.slice(7)),tit=l?`${l.autor}: três vídeos curtos`:'Leitura dos canais';aberto=null;
+ dlg.innerHTML=`<h2>${e(tit)}</h2><div id="resp" role="status">O Claude está pensando.</div><div class="bts"><button class="p" id="guardaR" disabled>Guardar nas ideias</button><button data-fecha>Fechar</button></div>`;if(!dlg.open)dlg.showModal();
+ const ac=new AbortController();dlg.addEventListener('close',()=>ac.abort(),{once:true});
+ const p=l?`${regras()}\n\n${dados()}\n\nLivro de estudo: ${l.obra}, de ${l.autor}. Papel no projeto: ${l.papel}. Temas: ${l.temas}. Anotações do artista: ${l.notas||'nenhuma ainda'}.\nProponha três vídeos de 22 a 30 segundos. Para cada um: gancho, roteiro falado e pergunta final. Baseie-se primeiro nas anotações dele. Texto simples, sem markdown.`
+ :`${regras()}\n\n${dados()}\nTodos os vídeos (visualizações/curtidas/segundos/texto):\n${TK().map(x=>`${x.v}/${x.l}/${x.s}/${x.t.slice(0,70)}`).join('\n')}\n\nEm até 220 palavras, diga: o que está funcionando, o que parar de fazer e três testes para a próxima semana, cada um com o número que vai provar se deu certo. Amostra pequena: seja honesto sobre a incerteza. Texto simples, sem markdown.`;
+ try{const r=await sample(p,{signal:ac.signal,onText:({text})=>{const n=$('#resp');if(n&&!ac.signal.aborted)n.textContent=text}});if(ac.signal.aborted)return;$('#resp').textContent=r.text;const g=$('#guardaR');g.disabled=false;g.onclick=async()=>{g.disabled=true;if(await salva('ideias',null,{texto:r.text,origem:tit},'Guardado nas ideias.'))dlg.close();else g.disabled=false}}
+ catch(x){if(!ac.signal.aborted&&$('#resp'))$('#resp').textContent=erroIA(x)}}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-abrir],[data-novo],[data-copiar],[data-publicado],[data-mes],[data-ia],[data-ia-ed],[data-fecha],[data-apaga],[data-copia-ed],[data-lei]');if(!b)return;const d=b.dataset;
+ if(d.abrir){const i=d.abrir.indexOf('/');abre(d.abrir.slice(0,i),d.abrir.slice(i+1))}
+ else if(d.novo)abre(d.novo,null,d.novo==='posts'?{data:d.dia||iso(new Date()),hora:'18:00',status:'A fazer'}:{});
+ else if(d.copiar)copiar(D.posts.find(p=>p.id===d.copiar)?.legenda||'');
+ else if(d.publicado)salva('posts',d.publicado,{status:'Publicado'},'Marcado como publicado.');
+ else if(d.mes){const[a,m]=mes.split('-').map(Number);mes=iso(new Date(a,m-1+ +d.mes,1)).slice(0,7);desenha()}
+ else if(d.ia)iaTexto(d.ia);else if('iaEd'in d)iaEditor(b);else if('fecha'in d)dlg.close();
+ else if('copiaEd'in d)copiar($('#c-legenda').value);
+ else if('apaga'in d){if(!b.dataset.certo){b.dataset.certo=1;b.textContent='Toque de novo para apagar';return}const{col,id}=aberto;try{await db.doc(`${col}/${id}`).delete();dlg.close();avisa('Apagado.')}catch{avisa('Não foi possível apagar.')}}
+ else if(d.lei)setTimeout(()=>$('#lei'+d.lei)?.scrollIntoView(),80)});
+document.addEventListener('submit',async ev=>{ev.preventDefault();if(ev.target.id==='ed'){const{col,id}=aberto,o=valores(),b=ev.submitter;if(!o[S[col].titulo]&&col!=='config')return avisa('Preencha o nome ou o tema antes de salvar.');if(b)b.disabled=true;if(await salva(col,id,o))dlg.close();else if(b)b.disabled=false}
+ if(ev.target.id==='fIdeia'){const t=$('#ideiaTxt'),v=t.value.trim();if(v&&await salva('ideias',null,{texto:v,origem:'Anotada na Central'},'Ideia guardada.')){t.value='';redesenha()}}});
+document.addEventListener('input',ev=>{const k={q:'q',fst:'st',flei:'lei'}[ev.target.id];if(k){filtro[k]=ev.target.value;redesenha()}});
+document.addEventListener('pointermove',ev=>{const n=ev.target.closest?.('[data-dica]'),d=$('#dica');d.hidden=!n;if(n){d.textContent=n.dataset.dica;d.style.left=Math.max(6,Math.min(innerWidth-280,ev.clientX+14))+'px';d.style.top=Math.min(innerHeight-90,ev.clientY+14)+'px'}});
+const rota=()=>{const h=location.hash.slice(1);aba=ABAS[h]?h:'hoje';desenha();scrollTo(0,0)};addEventListener('hashchange',rota);
+dlg.addEventListener('close',()=>{aberto=null});
+
+/* ---------- ligações ---------- */
+const SRV='Metricool Social Media Management';
+function metricas(mcp,cfg){if(!cfg)return;const h=new Date(),de=new Date(h);de.setDate(de.getDate()-29);const per={from:iso(de)+'T00:00:00-03:00',to:iso(h)+'T23:59:59-03:00',brandId:cfg},op={cache:{staleTime:36e5,gcTime:864e5}};
+ const le=r=>{let p=r.payload;if(typeof p==='string')p=JSON.parse(p);if(!p?.rows&&!p?.data)for(const b of r.content||[])try{const j=JSON.parse(b.text);if(j.rows||j.data)p=j}catch{}return p};
+ const ver=(tool,inp,fn)=>mcp.watchTool(SRV,tool,inp,ev=>{if(ev.type==='error'){vivo.erro='O Metricool não respondeu nesta tela.';if(/denied|not_granted|auth/.test(ev.error?.code||'')){delete vivo.tk;delete vivo.tkSeg;delete vivo.ytSeg;delete vivo.melhor}return redesenha()}
+  try{fn(le(ev.result));vivo.hora=new Date(ev.result.cache?.storedAt||Date.now()).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});redesenha();guardaLeitura()}catch(x){console.error(x)}},op);
+ const serie=p=>{const c=p.headers[0].columns,i=c.indexOf('evdate');return p.rows.filter(r=>r[0]!=null).map(r=>[r[i],+r[0]]).sort((a,b)=>a[0].localeCompare(b[0]))};
+ const A='getAnalyticsDataByMetrics';
+ ver(A,{...per,metrics:['TKEV07']},p=>{const s=serie(p);if(s.length)vivo.tkSeg=s});
+ ver(A,{...per,metrics:['YTEV01']},p=>{const s=serie(p);if(s.length)vivo.ytSeg=s});
+ ver(A,{...per,metrics:['TKPO02','TKPO03','TKPO05','TKPO06','TKPO07','TKPO08','TKPO09']},p=>{const c=p.headers[0].columns,g=(r,k)=>r[c.indexOf(k)];if(p.rows.length)vivo.tk=p.rows.map(r=>({d:g(r,'TKPO02'),u:String(g(r,'TKPO03')||'').split('?')[0],t:String(g(r,'TKPO05')||'Sem texto'),s:+g(r,'TKPO06')||0,v:+g(r,'TKPO07')||0,l:+g(r,'TKPO08')||0,c:+g(r,'TKPO09')||0}))});
+ const f=new Date(h);f.setDate(f.getDate()+6);ver('getBestTimeToPostByNetwork',{brandId:cfg,socialNetwork:'tiktok',timezone:'America/Sao_Paulo',fromDate:iso(h)+'T00:00:00-03:00',toDate:iso(f)+'T23:59:59-03:00'},p=>{const m=[...Array(7)].map(()=>Array(24).fill(0));p.data.forEach(x=>x.bestTimesByHour.forEach(y=>m[x.dayOfWeek-1][y.hourOfDay]=y.value));vivo.melhor=m})}
+let guardado=false;
+/* uma vez por dia, a leitura ao vivo vira a última leitura salva */
+function guardaLeitura(){const h=iso(new Date());if(guardado||!db||!M||M.em===h||!vivo.tk||!vivo.tkSeg||!vivo.ytSeg||!vivo.melhor)return;guardado=true;
+ db.doc('metricas/atual').update({em:h,tk:vivo.tk,tkSeg:JSON.stringify(vivo.tkSeg),ytSeg:JSON.stringify(vivo.ytSeg),melhor:JSON.stringify(vivo.melhor)}).catch(console.error)}
+async function liga(est0){if(est0?.aba&&!location.hash)location.hash=est0.aba;rota();
+ const usa=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ usa('sample').then(s=>{sample=s});
+ usa('desktop').then(async d=>{const st=await d?.install?.state();const b=$('#instalar');if(st==='available'){b.hidden=false;b.onclick=()=>d.install.request().then(r=>{if(r==='installed')b.hidden=true}).catch(()=>avisa('Não foi possível instalar agora.'))}
+  if(d?.app){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#0b0a13';x.fillRect(0,0,256,256);x.strokeStyle='#ddb75c';x.lineWidth=9;x.beginPath();[0,3,6,2,5,1,4,0].forEach((i,j)=>{const a=(i*360/7-90)*Math.PI/180;x[j?'lineTo':'moveTo'](128+100*Math.cos(a),134+100*Math.sin(a))});x.stroke();d.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{})}}).catch(()=>{});
+ const mcpP=usa('mcp');const limite=setTimeout(()=>{if(!carregados.size)avisa('Seus registros estão demorando para abrir. Verifique a internet.')},10000);
+ db=await usa('db');if(!db){clearTimeout(limite);falhaDb=true;app.innerHTML='<section class="faixa"><h1>Não consegui abrir seus registros</h1><p>Entre na sua conta do Claude e abra a Central de novo.</p></section>';return}
+ let ligado=false;for(const col of Object.keys(S))db.collection(col).onSnapshot(q=>{D[col]=q.docs.map(x=>({...x.data(),id:x.id}));carregados.add(col);clearTimeout(limite);redesenha();
+   if(col==='config'&&!ligado&&D.config[0]?.metricool){ligado=true;mcpP.then(m=>m&&metricas(m,D.config[0].metricool))}
+   if(est0?.ed&&est0.ed.col===col){const x=est0.ed;est0.ed=null;abre(x.col,x.id,x.ini,x.v)}},x=>{console.error(x);avisa('Parte dos registros não abriu.')});
+ db.doc('metricas/atual').onSnapshot(s=>{M=s.exists?{...s.data()}:null;for(const k of['tkSeg','ytSeg','melhor'])if(typeof M?.[k]==='string')M[k]=JSON.parse(M[k]);redesenha();guardaLeitura()},()=>{})}
+const quente=window.claude?.hot;quente?.snapshot?.(()=>({aba,ed:aberto&&dlg.open&&$('#ed')?{...aberto,v:valores()}:null}));
+quente?.ready?quente.ready(liga):liga(quente?.data??{});
+</script></body></html>
